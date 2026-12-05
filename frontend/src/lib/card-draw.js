@@ -5,6 +5,10 @@
 // on a card (the licence keeps those inside the app, NOTICE.md).
 
 import { inkIn } from './accent.js'
+import { APP_NAME } from './brand.js'
+// The name in two tones, as the logo: the first word in the label colour, the rest in the brand green.
+const BRAND_HEAD = APP_NAME.includes(' ') ? APP_NAME.slice(0, APP_NAME.indexOf(' ') + 1) : APP_NAME
+const BRAND_TAIL = APP_NAME.slice(BRAND_HEAD.length)
 
 // 9:16 for Stories and Reels, 1:1 for a feed or a chat.
 export const FORMATS = { story: { width: 1080, height: 1920 }, square: { width: 1080, height: 1080 } }
@@ -122,7 +126,7 @@ export function drawBrand(ctx, { x, y, width, colors, family, size = 40, badge: 
   ctx.textAlign = 'left'
   ctx.font = `700 ${size}px ${family}`
   if ('letterSpacing' in ctx) ctx.letterSpacing = `${(-size * 0.036).toFixed(2)}px`
-  const textW = ctx.measureText('openGym').width
+  const textW = ctx.measureText(APP_NAME).width
   const lockW = markH * MARK_ASPECT + gap + textW
   let lx = x
   if (badge) {
@@ -135,10 +139,10 @@ export function drawBrand(ctx, { x, y, width, colors, family, size = 40, badge: 
   drawMark(ctx, lx, y - size * 0.36, markH, BRAND.green)
   let tx = lx + markH * MARK_ASPECT + gap
   ctx.fillStyle = onDark ? BRAND.light : BRAND.dark
-  ctx.fillText('open', tx, y)
-  tx += ctx.measureText('open').width
+  ctx.fillText(BRAND_HEAD, tx, y)
+  tx += ctx.measureText(BRAND_HEAD).width
   ctx.fillStyle = BRAND.green
-  ctx.fillText('Gym', tx, y)
+  ctx.fillText(BRAND_TAIL, tx, y)
   if ('letterSpacing' in ctx) ctx.letterSpacing = '0px'
   ctx.font = `600 ${Math.round(size * 0.72)}px ${family}`
   ctx.fillStyle = colors.label2

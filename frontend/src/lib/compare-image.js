@@ -4,6 +4,7 @@
 // the device, and handed to the share sheet (lib/share-image.js); nothing is uploaded.
 import { coverCrop } from './photo-compare.js'
 import { makeCanvas, toPng } from './share-image.js'
+import { APP_NAME } from './brand.js'
 
 const W = 1080, PAD = 36, GAP = 12, FOOT = 84
 const FAMILY = '-apple-system, system-ui, "Segoe UI", Roboto, sans-serif'
@@ -104,7 +105,7 @@ export async function renderCompare({ items, rows, aspect, mode = 'side', pct = 
   ctx.font = `600 30px ${FAMILY}`
   ctx.textBaseline = 'middle'
   ctx.textAlign = 'left'
-  ctx.fillText('openGym', PAD, L.foot)
+  ctx.fillText(APP_NAME, PAD, L.foot)
   if (caption) {
     ctx.fillStyle = 'rgba(255,255,255,0.6)'
     ctx.font = `500 26px ${FAMILY}`
