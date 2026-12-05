@@ -1,0 +1,123 @@
+/* ---------------------------------------------------------------------------
+   Flex: the app's look, laid over index.css (imported after it in main.jsx).
+
+   index.css keeps the structure and every component rule; this file only retunes the design
+   tokens and a handful of surfaces, so the two can be read apart and the look can be changed
+   without touching layout. Both themes (dark and light) and every accent still apply.
+
+   - Palette: a cool charcoal in dark (not pure black), a soft grey-blue page in light.
+   - Shape: larger radii, pill buttons and segments, cards with a hairline edge and depth.
+   - Bars: the tab bar becomes a rounded dock; sheets get a deeper corner.
+   Contrast: the secondary labels below were checked against --bg, --surface and --surface-2 of
+   their own theme and stay at or above 4.5:1.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --bg:        #0a0c10;
+  --bg-el:     #10131a;
+  --surface:   #161a22;
+  --surface-2: #20252f;
+  --surface-3: #2c323e;
+  --surface-raised: #20252f;
+  --raised-line: rgba(255,255,255,.08);
+
+  --label:     #f5f7fa;
+  --label-2:   rgba(226,232,242,.66);
+  --label-3:   rgba(226,232,242,.34);
+  --label-4:   rgba(226,232,242,.18);
+  --label-dim: rgba(226,232,242,.60);
+
+  --sep:       rgba(130,140,160,.26);
+  --sep-op:    rgba(130,140,160,.18);
+
+  --r-sm:12px; --r:16px; --r-lg:20px; --r-xl:28px; --r-card:22px;
+
+  /* Flex-only tokens */
+  --card-line: rgba(255,255,255,.055);
+  --card-shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 10px 30px -18px rgba(0,0,0,.8);
+  --dock-shadow: 0 -10px 30px -12px rgba(0,0,0,.65);
+  --glow: 0 10px 24px -10px color-mix(in srgb,var(--acc) 60%,transparent);
+}
+
+:root[data-theme="light"] {
+  --bg:        #f3f4f7;
+  --bg-el:     #fafbfc;
+  --surface:   #ffffff;
+  --surface-2: #eef0f4;
+  --surface-3: #e3e6ec;
+  --surface-raised: #ffffff;
+  --raised-line: rgba(16,24,40,.08);
+
+  --label:     #0f1218;
+  --label-2:   rgba(38,44,58,.76);
+  --label-3:   rgba(38,44,58,.32);
+  --label-4:   rgba(38,44,58,.16);
+  --label-dim: var(--label-2);
+
+  --sep:       rgba(38,44,58,.16);
+  --sep-op:    rgba(38,44,58,.12);
+
+  --card-line: rgba(16,24,40,.06);
+  --card-shadow: 0 1px 2px rgba(16,24,40,.04), 0 8px 24px -12px rgba(16,24,40,.12);
+  --dock-shadow: 0 -8px 28px -14px rgba(16,24,40,.22);
+}
+
+/* --------------------------------------------------------------- type --- */
+.ptitle,h1{letter-spacing:-.034em}
+
+/* -------------------------------------------------------------- cards --- */
+.card{
+  border:1px solid var(--card-line);
+  box-shadow:var(--card-shadow);
+  padding:18px;
+}
+/* inset lists sit on cards too */
+.lrow:first-child{border-start-start-radius:inherit;border-start-end-radius:inherit}
+.lrow:last-child{border-end-start-radius:inherit;border-end-end-radius:inherit}
+
+/* ------------------------------------------------------------ buttons --- */
+.btn{border-radius:999px}
+.btn.sm,.btn.xs{border-radius:999px}
+.btn.primary{
+  background:var(--acc);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 88%,#fff),var(--acc));
+  box-shadow:var(--glow);
+}
+.btn.primary:active{background:var(--acc-2);box-shadow:none}
+.iconbtn{
+  background:var(--surface-2);
+  box-shadow:inset 0 0 0 1px var(--card-line);
+}
+
+/* ----------------------------------------------------------- segments --- */
+.seg{border-radius:999px;padding:3px}
+.seg-sel{top:3px;bottom:3px;inset-inline-start:3px;width:calc((100% - 6px)/var(--n));border-radius:999px}
+:root:not([data-theme="light"]) .seg{background:var(--surface-2)}
+:root:not([data-theme="light"]) .seg-sel{background:#3a4252}
+:root[data-theme="light"] .seg{background:var(--surface-3)}
+
+/* ------------------------------------------------------------- tab bar --- */
+/* A rounded dock: same height and position as before (so nothing that sits above it moves), with
+   a deep top corner and a soft shadow instead of a hairline. */
+#tabbar{
+  border-top:0;
+  border-start-start-radius:26px;border-start-end-radius:26px;
+  box-shadow:var(--dock-shadow), inset 0 1px 0 var(--card-line);
+}
+#tabbar button.on .icn{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--acc) 45%,transparent))}
+#tabbar button.start .cir{
+  width:56px;height:56px;
+  background:var(--acc);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 80%,#fff),var(--acc));
+  box-shadow:0 0 0 5px var(--bg-el), var(--glow);
+}
+#tabbar button.start.rec .cir{background:var(--orange);box-shadow:0 0 0 5px var(--bg-el), 0 10px 24px -10px var(--orange)}
+@media (min-width:1000px){
+  #tabbar{border-radius:0;box-shadow:none}
+}
+
+/* Safari before 16.2 has no color-mix(): a plain glow instead (color-mix-fallback.test.js). */
+@supports not (color: color-mix(in srgb, red 50%, blue)){
+  :root{--glow:0 10px 24px -10px rgba(0,0,0,.45)}
+  #tabbar button.on .icn{filter:drop-shadow(0 0 8px var(--acc))}
+}
